@@ -1,0 +1,179 @@
+{
+  "id": "demo-primus",
+  "title": {
+    "id": "Red Shaft: Primus",
+    "en": "Red Shaft: Primus"
+  },
+  "tagline": {
+    "id": "RPG Taktis Tambang Mars",
+    "en": "Martian Mine Tactical RPG"
+  },
+  "startCutscene": "cs_arrival",
+  "spawn": { "x": 11, "z": 13 },
+  "world": {
+    "ecosystem": "mars",
+    "seed": 1337,
+    "terrainPreset": "balanced",
+    "waterPreset": "ponds",
+    "includeDefaultColony": true
+  },
+  "zones": [
+    {
+      "id": "pad_landing",
+      "labelId": "Landasan Kapsul",
+      "labelEn": "Capsule Pad",
+      "x": 11,
+      "z": 11,
+      "radius": 5
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_supervisor",
+      "objectId": "chr_trooper_blue",
+      "x": 15,
+      "z": 9,
+      "dialogueId": "dlg_supervisor",
+      "labelId": "Bicara dengan Pengawas Primus",
+      "labelEn": "Talk to the Primus Supervisor"
+    }
+  ],
+  "missions": [
+    {
+      "id": "sc_first_shift",
+      "kind": "explore",
+      "titleId": "Shift Pertama",
+      "titleEn": "First Shift",
+      "briefId": "Laporkan diri di papan misi, lalu periksa landasan kapsul untuk sisa kargo.",
+      "briefEn": "Report to the mission board, then inspect the capsule pad for leftover cargo.",
+      "difficulty": 1,
+      "zoneId": "pad_landing",
+      "objectives": [
+        {
+          "kind": "reach_zone",
+          "labelId": "Periksa landasan kapsul",
+          "labelEn": "Inspect the capsule pad"
+        }
+      ],
+      "rewards": { "credits": 80, "items": [{ "itemId": "itm_mars_bread", "qty": 2 }] },
+      "durationSol": 4
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_supervisor",
+      "startNode": "root",
+      "nodes": {
+        "root": {
+          "id": "root",
+          "speakerId": "Pengawas Primus",
+          "speakerEn": "Primus Supervisor",
+          "linesId": [
+            "Kau yang turun dari kapsul terakhir. Bagus, aku butuh tangan.",
+            "Proscenium senyap tiga sol. Relay mati dan sindikat mulai berani."
+          ],
+          "linesEn": [
+            "You are the one from the last capsule. Good, I need hands.",
+            "Proscenium has been silent three sols. Relay dead, syndicate getting bold."
+          ],
+          "choices": [
+            {
+              "textId": "Apa yang harus kulakukan?",
+              "textEn": "What should I do?",
+              "next": "orders"
+            },
+            {
+              "textId": "Nanti saja.",
+              "textEn": "Later.",
+              "next": null
+            }
+          ]
+        },
+        "orders": {
+          "id": "orders",
+          "speakerId": "Pengawas Primus",
+          "speakerEn": "Primus Supervisor",
+          "linesId": [
+            "Ambil kontrak dari papan misi. Kau butuh kredit untuk makan.",
+            "Lalu periksa landasan kapsul. Kargo yang tertinggal masih bisa diselamatkan."
+          ],
+          "linesEn": [
+            "Take a contract from the mission board. You need credits to eat.",
+            "Then check the capsule pad. Leftover cargo is still salvageable."
+          ],
+          "choices": [
+            {
+              "textId": "Baik, aku mulai.",
+              "textEn": "Alright, I will start.",
+              "effects": [
+                { "setFlag": { "key": "main_started" } },
+                { "giveMission": "sc_first_shift" }
+              ],
+              "next": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "cutscenes": [
+    {
+      "id": "cs_arrival",
+      "steps": [
+        { "kind": "fade", "to": 1, "ms": 1 },
+        {
+          "kind": "chapter",
+          "titleId": "RED SHAFT: PRIMUS",
+          "titleEn": "RED SHAFT: PRIMUS",
+          "subtitleId": "Sol 1 — Kedatangan",
+          "subtitleEn": "Sol 1 — Arrival",
+          "image": "/cutscenes/arrival.jpg",
+          "ms": 4200
+        },
+        {
+          "kind": "line",
+          "textId": "Kontrak kerjamu datang lewat surat, bukan pilihan. Tiga tahun di Koloni Primus, upah sebesar utang yang kau tinggalkan di Bumi.",
+          "textEn": "Your contract came by letter, not by choice. Three years at Primus Colony, paid enough to cover the debt you left on Earth.",
+          "ms": 5200
+        },
+        {
+          "kind": "line",
+          "textId": "Kapsul turun terlalu cepat. Retro-roket menyala, membakar lapisan debu merah yang sudah menunggu seratus tahun.",
+          "textEn": "The capsule came down too fast. Retro-rockets flared, scorching a red dust layer that had waited a hundred years.",
+          "ms": 4600
+        },
+        { "kind": "fade", "to": 0, "ms": 700 },
+        { "kind": "camera", "x": 11, "z": 11, "zoom": 1.45, "ms": 1600 },
+        { "kind": "wait", "ms": 400 },
+        {
+          "kind": "line",
+          "textId": "Debu mengendap. Tidak ada upacara penyambutan — hanya kamu dan setelan EVA yang kebesaran.",
+          "textEn": "The dust settled. No welcome ceremony — just you and an EVA suit two sizes too big.",
+          "ms": 4800
+        },
+        { "kind": "cameraRelease" },
+        { "kind": "spawn", "id": "cs_greeter", "objectId": "chr_worker_vest", "x": 7.2, "z": 8.4, "rotY": 0.9 },
+        {
+          "kind": "line",
+          "speakerId": "Petugas Penerima",
+          "speakerEn": "Intake Officer",
+          "textId": "Hei! Kau yang dari kapsul terakhir, kan? Aku sudah dua jam menunggu di debu ini.",
+          "textEn": "Hey! You're the one from the last capsule, right? I've been waiting in this dust for two hours.",
+          "ms": 3800
+        },
+        { "kind": "move", "id": "cs_greeter", "x": 10.2, "z": 10.4, "speed": 2.4 },
+        {
+          "kind": "line",
+          "speakerId": "Petugas Penerima",
+          "speakerEn": "Intake Officer",
+          "textId": "Dengar baik-baik: tidak ada yang gratis di koloni ini. Ambil kontrak di papan misi, lalu cari Pengawas di dekat hub.",
+          "textEn": "Listen closely: nothing here is free. Take a contract from the mission board, then find the Supervisor near the hub.",
+          "ms": 4600
+        },
+        { "kind": "despawn", "id": "cs_greeter" },
+        { "kind": "flag", "flag": "intro_seen" },
+        { "kind": "end" }
+      ]
+    }
+  ]
+}

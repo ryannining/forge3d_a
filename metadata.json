@@ -1,0 +1,8 @@
+{
+  "name": "Remix ForgeCraft 3D",
+  "description": "Universal AI 3D Game Maker Studio with V4 Smooth PBR/Gouraud 3D Asset \u0026 Animation Generator, SNES-style AI MIDI Music \u0026 Multi-Wave SFX Studio, and multi-genre playable worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

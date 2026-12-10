@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0e14;
+  --surface: #131822;
+  --surface-elevated: #1a2130;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #f59e0b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Optional subtle scanline filter when user enables retro CRT effect in playtest */
+.crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanlines::after {
+    display: none;
+  }
+}
+
+/* Clean scrollbars */
+.crt-scroll::-webkit-scrollbar,
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.crt-scroll::-webkit-scrollbar-track,
+.studio-scroll::-webkit-scrollbar-track {
+  background: #0b0e14;
+}
+.crt-scroll::-webkit-scrollbar-thumb,
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #273142;
+  border-radius: 3px;
+}
+.crt-scroll::-webkit-scrollbar-thumb:hover,
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
